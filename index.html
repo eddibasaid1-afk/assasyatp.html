@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعلم بايثون</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f172a;color:#fff;padding:12px}
+h1{text-align:center;margin:10px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.tabs button{border:0;border-radius:15px;padding:12px 4px;font-size:16px;font-weight:bold;background:#1e293b;color:#fff}
+.tabs button b{display:block;color:#facc15;font-size:22px}
+.tabs button.active{background:#2563eb}
+.card{background:#fff;color:#111;border-radius:18px;padding:14px;margin:12px 0}
+.card h3{color:#1d4ed8;margin-bottom:9px}
+pre{direction:ltr;text-align:left;background:#111827;color:#4ade80;border-radius:12px;padding:12px;overflow:auto;white-space:pre-wrap}
+.copy{width:100%;border:0;background:#facc15;font-weight:bold;font-size:16px;border-radius:12px;padding:11px;margin:9px 0}
+p{line-height:1.7}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:12px 22px;border-radius:30px;font-weight:bold;display:none}
+</style>
+</head>
+<body>
+
+<h1>🐍 تعلم بايثون بالعربية</h1>
+
+<div class="tabs">
+<button class="tab active" data-i="0">المتغيرات<b>30</b></button>
+<button class="tab" data-i="1">الأكواد<b>30</b></button>
+<button class="tab" data-i="2">الدوال<b>30</b></button>
+</div>
+
+<div id="list"></div>
+<div id="toast">✅ تنسخ الكود</div>
+
+<script>
+var V=[
+["نص string","s = 'مرحبا'","متغير نصي كيخزن كلمة أو جملة."],
+["عدد صحيح int","x = 25","عدد صحيح بلا فاصلة."],
+["عدد عشري float","y = 3.14","عدد فيه فاصلة عشرية."],
+["منطقي bool","is_ok = True","كيخزن True ولا False."],
+["لائحة list","l = [1,2,3]","عدة قيم مرتبة ويمكن تبدلها."],
+["قاموس dict","d = {'a':1,'b':2}","مفتاح وقيمة."],
+["tuple","t = (1,2,3)","شبه اللائحة وما كيتبدلش."],
+["set","st = {1,2,3}","قيم فريدة بلا تكرار."],
+["None","n = None","قيمة فارغة."],
+["تحويل لعدد","x = int('5')","نص إلى عدد صحيح."],
+["تحويل لنص","s = str(25)","عدد إلى نص."],
+["تحويل لعشري","f = float('3.5')","نص إلى عدد عشري."],
+["f-string","print(f'عمري {x}')","دمج متغير داخل نص."],
+["الطول","len(s)","عدد الحروف أو العناصر."],
+["النوع","type(x)","نوع المتغير."],
+["جمع نصوص","s = 'a' + 'b'","دمج جوج نصوص."],
+["تكرار نص","s = 'ab' * 3","تكرار النص."],
+["أول عنصر","l[0]","أول عنصر في اللائحة."],
+["آخر عنصر","l[-1]","آخر عنصر في اللائحة."],
+["تقطيع slice","l[1:3]","جزء من اللائحة."],
+["إضافة","l.append(4)","زيادة عنصر في الآخر."],
+["حذف","l.remove(2)","حذف عنصر معين."],
+["مفاتيح","d.keys()","مفاتيح القاموس."],
+["قيم","d.values()","قيم القاموس."],
+["قسمة","x = 7 / 2","النتيجة عشرية."],
+["قسمة صحيحة","x = 7 // 2","الجزء الصحيح فقط."],
+["الباقي","x = 7 % 2","باقي القسمة."],
+["الأس","x = 2 ** 3","عدد مرفوع لقوة."],
+["متغيرات متعددة","a, b = 1, 2","جوج متغيرات في سطر."],
+["ثابت","PI = 3.14159","ثابت بحروف كبيرة."]
+];
+
+var C=[
+["طباعة","print('مرحبا')","طباعة في الشاشة."],
+["إدخال","name = input('سميتك؟ ')","طلب كتابة من المستخدم."],
+["شرط if","if x > 10:\n    print('كبير')","تنفيذ إلا كان الشرط صحيح."],
+["if else","if x >= 18:\n    print('راشد')\nelse:\n    print('قاصر')","جوج احتمالات."],
+["elif","if n > 0:\n    print('موجب')\nelif n < 0:\n    print('سالب')\nelse:\n    print('صفر')","عدة شروط."],
+["for","for i in range(5):\n    print(i)","تكرار 5 مرات."],
+["while","i = 0\nwhile i < 5:\n    print(i)\n    i += 1","تكرار حتى يسالي الشرط."],
+["range","for i in range(0,10,2):\n    print(i)","الأعداد الزوجية."],
+["لائحة","for item in l:\n    print(item)","المرور على العناصر."],
+["break","for i in range(10):\n    if i == 5:\n        break","إيقاف الحلقة."],
+["continue","for i in range(5):\n    if i == 2:\n        continue\n    print(i)","تجاوز دورة."],
+["try except","try:\n    x = int('a')\nexcept:\n    print('خطأ')","حماية من الأخطاء."],
+["math","import math\nprint(math.sqrt(16))","الجذر التربيعي."],
+["random","import random\nprint(random.randint(1,10))","عدد عشوائي."],
+["sleep","import time\ntime.sleep(2)","إيقاف جوج ثواني."],
+["قراءة ملف","f = open('a.txt')\nprint(f.read())","قراءة ملف."],
+["كتابة ملف","open('a.txt','w').write('مرحبا')","كتابة في ملف."],
+["قائمة مختصرة","squares = [i*i for i in range(5)]","لائحة بسطر واحد."],
+["شرط مختصر","r = 'كبير' if x > 10 else 'صغير'","if في سطر."],
+["and","if x > 0 and x < 10:\n    print('نعم')","جوج شروط صحاح."],
+["or","if x == 1 or x == 2:\n    print('نعم')","شرط واحد يكفي."],
+["not","if not is_ok:\n    print('لا')","قلب الشرط."],
+["in","if 3 in [1,2,3]:\n    print('كاين')","فحص الوجود."],
+["sort","l.sort()","ترتيب اللائحة."],
+["reverse","l.reverse()","قلب اللائحة."],
+["upper lower","print(s.upper())","حروف كبيرة."],
+["split","parts = 'a,b,c'.split(',')","تقسيم نص."],
+["join","s = '-'.join(['a','b'])","دمج لائحة."],
+["replace","s = s.replace('a','b')","استبدال."],
+["تنسيق","print(f'{3.14159:.2f}')","جوج أرقام بعد الفاصلة."]
+];
+
+var F=[
+["دالة بسيطة","def hello():\n    print('مرحبا')\nhello()","تعريف واستدعاء دالة."],
+["بمعامل","def hello(name):\n    print('مرحبا', name)","دالة تاخد قيمة."],
+["return","def add(a,b):\n    return a + b","إرجاع النتيجة."],
+["افتراضي","def hi(name='صديقي'):\n    print(name)","قيمة افتراضية."],
+["args","def total(*nums):\n    return sum(nums)","عدة قيم."],
+["kwargs","def info(**data):\n    print(data)","قيم بمفاتيح."],
+["lambda","square = lambda x: x * x","دالة قصيرة."],
+["داخل دالة","def outer():\n    def inner():\n        print('داخل')\n    inner()","دالة داخل دالة."],
+["المربع","def square(x):\n    return x ** 2","مربع العدد."],
+["زوجي","def is_even(n):\n    return n % 2 == 0","فحص الزوجي."],
+["الأكبر","def biggest(a,b):\n    return a if a > b else b","العدد الأكبر."],
+["عاملية","def fact(n):\n    return 1 if n <= 1 else n * fact(n-1)","دالة تعيط لراسها."],
+["مجموع","def total(l):\n    return sum(l)","مجموع لائحة."],
+["متوسط","def avg(l):\n    return sum(l) / len(l)","المتوسط."],
+["عكس نص","def reverse(s):\n    return s[::-1]","قلب النص."],
+["الطول","def count(s):\n    return len(s)","طول النص."],
+["حرارة","def to_f(c):\n    return c * 9 / 5 + 32","تحويل الحرارة."],
+["مساحة","def area(r):\n    return 3.14 * r * r","مساحة دائرة."],
+["عمر","def adult(age):\n    return age >= 18","فحص الرشد."],
+["كلمة سر","def strong(p):\n    return len(p) >= 8","كلمة سر قوية."],
+["map","nums = list(map(lambda x: x*2, [1,2,3]))","تطبيق على الكل."],
+["filter","evens = list(filter(lambda x: x%2==0, [1,2,3,4]))","تصفية العناصر."],
+["sort key","names.sort(key=len)","ترتيب بالطول."],
+["بلا return","def show(x):\n    print(x)","طباعة فقط."],
+["جوج قيم","def calc(a,b):\n    return a+b, a-b","إرجاع جوج نتائج."],
+["توثيق","def add(a,b):\n    # جمع جوج أعداد\n    return a+b","شرح الدالة."],
+["عام","x = 10\ndef show():\n    print(x)","قراءة متغير عام."],
+["global","x = 10\ndef change():\n    global x\n    x = 20","تبديل متغير عام."],
+["دالة كمعامل","def run(f):\n    f()","تمرير دالة."],
+["تحية","def greet(name, city):\n    return name + ' من ' + city","نص من جوج قيم."]
+];
+
+var sections = [V, C, F];
+var current = 0;
+
+function esc(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function show(i){
+  current = i;
+  var tabs = document.querySelectorAll('.tab');
+  for(var k=0;k<tabs.length;k++){
+    tabs[k].className = 'tab' + (k===i ? ' active' : '');
+  }
+  var html = '';
+  for(var n=0;n<sections[i].length;n++){
+    var item = sections[i][n];
+    html += '<div class="card"><h3>' + (n+1) + '. ' + item[0] + '</h3>'
+      + '<pre>' + esc(item[1]) + '</pre>'
+      + '<button class="copy" data-n="' + n + '">📋 نسخ</button>'
+      + '<p>' + item[2] + '</p></div>';
+  }
+  document.getElementById('list').innerHTML = html;
+
+  var btns = document.querySelectorAll('.copy');
+  for(var j=0;j<btns.length;j++){
+    btns[j].onclick = function(){
+      copyCode(parseInt(this.getAttribute('data-n')));
+    };
+  }
+}
+
+function copyCode(n){
+  var code = sections[current][n][1];
+  var t = document.createElement('textarea');
+  t.value = code;
+  document.body.appendChild(t);
+  t.select();
+  document.execCommand('copy');
+  t.remove();
+  var toast = document.getElementById('toast');
+  toast.style.display = 'block';
+  setTimeout(function(){ toast.style.display = 'none'; }, 1400);
+}
+
+var tabs = document.querySelectorAll('.tab');
+for(var i=0;i<tabs.length;i++){
+  tabs[i].onclick = function(){
+    show(parseInt(this.getAttribute('data-i')));
+  };
+}
+
+show(0);
+</script>
+</body>
+</html>
